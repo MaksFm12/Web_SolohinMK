@@ -1,62 +1,114 @@
-// 1. Функция для загрузки данных с API
-async function loadDishes() {
-    // Ваш персональный ключ доступа
-    const API_KEY = 'f3d674cb-98fe-346c-b1a3-fff58f94c23b'; 
-    
-    // Адрес сервера по умолчанию из задания
-    const url = `https://web-basics-api-gagashaggy.msk1.amvera.tech/labs/api/dishes/my?api_key=${API_KEY}`;
+const API_KEY = 'f3d674cb-98fe-346c-b1a3-fff58f94c23b';
+const API_URL = 'https://web-basics-api-gagashaggy.msk1.amvera.tech/labs/api/dishes/my';
 
+const CATEGORIES = ['soup', 'main', 'salad', 'drink', 'dessert'];
+
+// Словарь для сопоставления keyword -> реальный ID (чтобы сервер принял заказ)
+const DISH_IDS = {
+    'borsch': 1, 'borsch_meat': 2, 'lapsha': 3, 'gaspacho': 4, 'tomyam': 5, 'norwegian_soup': 6,
+    'caesar': 7, 'carbonara': 8, 'fish_cutlet': 9, 'pasta_shrimp': 10, 'pizza_margarita': 11, 'veggie_bowl': 12,
+    'korean': 13, 'caesar_salad': 14, 'tuna_salad': 15, 'caprese': 16, 'fries_caesar': 17, 'fries_ketchup': 18,
+    'fresh': 19, 'apple_juice': 20, 'carrot_juice': 21, 'cappuccino': 22, 'green_tea': 23, 'black_tea': 24,
+    'cheesecake': 25, 'choco_cheesecake': 26, 'baklava': 27, 'choco_cake': 28, 'donuts_3': 29, 'donuts_6': 30
+};
+
+function initCleanOrder() {
+    let order = null;
     try {
-        // 2. Выполняем запрос
-        const response = await fetch(url);
-        
-        if (!response.ok) {
-            throw new Error(`Ошибка HTTP: ${response.status}`);
+        const saved = localStorage.getItem('order');
+        if (saved) order = JSON.parse(saved);
+    } catch (e) {}
+
+    let isValid = false;
+    if (order && typeof order === 'object' && !Array.isArray(order)) {
+        const hasAllKeys = CATEGORIES.every(k => k in order);
+        if (hasAllKeys) {
+            isValid = true;
+            const seen = new Set();
+            for (const key of CATEGORIES) {
+                const val = order[key];
+                if (val !== null && val !== undefined) {
+                    if (typeof val !== 'string' && typeof val !== 'number') {
+                        isValid = false;
+                        break;
+                    }
+                    if (seen.has(val)) {
+                        isValid = false;
+                        break;
+                    }
+                    seen.add(val);
+                }
+            }
         }
-        
-        // Получаем JSON с данными о блюдах
+    }
+
+    if (!isValid) {
+        const cleanOrder = { soup: null, main: null, salad: null, drink: null, dessert: null };
+        localStorage.setItem('order', JSON.stringify(cleanOrder));
+        return cleanOrder;
+    }
+
+    return order;
+}
+
+let order = initCleanOrder();
+
+async function loadDishes() {
+    const url = `${API_URL}?api_key=${API_KEY}`;
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`Ошибка HTTP: ${response.status}`);
         const dishes = await response.json();
+        
+        // ИСПОЛЬЗУЕМ KEYWORD КАК ID ДЛЯ КАРТОЧЕК
+        const normalizedDishes = dishes.map(d => {
+            return { ...d, id: d.keyword }; 
+        });
 
-        // 3. Передаем полученные данные в логику отрисовки
-        initApp(dishes);
-
+        initApp(normalizedDishes);
     } catch (error) {
         console.error('Не удалось загрузить меню:', error);
         const mainContainer = document.querySelector('.lunch-section');
         if (mainContainer) {
-            mainContainer.innerHTML = '<p style="color: red; font-weight: bold; text-align: center;">Не удалось загрузить меню. Проверьте подключение к серверу или правильность API-ключа.</p>';
+            mainContainer.innerHTML = '<p style="color: red; font-weight: bold; text-align: center;">Не удалось загрузить меню.</p>';
         }
     }
 }
 
-// 4. Основная логика (ваш старый код, обернутый в функцию)
 function initApp(dishes) {
-    // --- 1. Логика отображения меню и фильтров ---
     const sortedDishes = [...dishes].sort((a, b) => a.name.localeCompare(b.name));
 
-    // Создание карточки блюда
     function createCard(dish) {
         const card = document.createElement('div');
         card.classList.add('lunch-card');
-        card.setAttribute('data-dish', dish.keyword);
+
+        const isSelected = order[dish.category] !== null && String(order[dish.category]) === String(dish.id);
+
+        if (isSelected) card.classList.add('selected');
 
         card.innerHTML = `
             <img src="${dish.image}" alt="${dish.name}" class="lunch-img">
             <p class="price">${dish.price}₽</p>
             <p class="name">${dish.name}</p>
             <p class="weight">${dish.count}</p>
-            <button>Добавить</button>
+            <button class="${isSelected ? 'btn-remove' : 'btn-add'}">
+                ${isSelected ? 'Удалить' : 'Добавить'}
+            </button>
         `;
 
-        // Клик по карточке добавляет блюдо в заказ
         card.addEventListener('click', () => {
-            addToOrder(dish);
+            if (String(order[dish.category]) === String(dish.id)) {
+                order[dish.category] = null;
+            } else {
+                order[dish.category] = dish.id;
+            }
+            localStorage.setItem('order', JSON.stringify(order));
+            updateUI();
         });
 
         return card;
     }
 
-    // Отрисовка блюд категории в её сетке (kind = null -> все блюда)
     function renderDishes(grid, category, kind) {
         grid.innerHTML = '';
         sortedDishes
@@ -67,25 +119,19 @@ function initApp(dishes) {
 
     document.querySelectorAll('.lunch-category').forEach(block => {
         const category = block.dataset.category;
-
         const grid = document.createElement('div');
         grid.classList.add('lunch-grid');
         block.appendChild(grid);
 
         renderDishes(grid, category, null);
 
-        // --- Фильтрация ---
         const filterButtons = block.querySelectorAll('.filter-btn');
-
         filterButtons.forEach(button => {
             button.addEventListener('click', () => {
                 const wasActive = button.classList.contains('active');
-
-                // Снимаем active со всех фильтров этой категории
                 filterButtons.forEach(btn => btn.classList.remove('active'));
 
                 if (wasActive) {
-                    // Повторный клик: фильтр снят, показываем все блюда
                     renderDishes(grid, category, null);
                 } else {
                     button.classList.add('active');
@@ -95,165 +141,90 @@ function initApp(dishes) {
         });
     });
 
-    // --- 2. Логика заказа ---
-    const orderColumn = document.querySelector('.order-col');
-    const orderTitle = orderColumn.querySelector('h3');
-
-    // Блок для вывода выбранных блюд
-    const orderInfoBlock = document.createElement('div');
-    orderInfoBlock.classList.add('order-info');
-    orderTitle.insertAdjacentElement('afterend', orderInfoBlock);
-
-    const orderState = {
-        soup: null,
-        main: null,
-        salad: null,
-        drink: null,
-        dessert: null
-    };
-
-    const categoriesMap = {
-        soup: 'Суп',
-        main: 'Главное блюдо',
-        salad: 'Салат/стартер',
-        drink: 'Напиток',
-        dessert: 'Десерт'
-    };
-
-    function addToOrder(dish) {
-        orderState[dish.category] = dish;
-        updateOrderUI();
-    }
-
-    function updateOrderUI() {
-        orderInfoBlock.innerHTML = '';
-
-        let totalCost = 0;
-        let hasItems = false;
-
-        if (Object.values(orderState).every(dish => dish === null)) {
-            orderInfoBlock.innerHTML = '<h3>Ничего не выбрано</h3>';
-            return;
-        }
-
-        for (const key in categoriesMap) {
-            const dish = orderState[key];
-            const categoryDiv = document.createElement('div');
-            categoryDiv.classList.add('order-category');
-
-            if (dish) {
-                hasItems = true;
-                totalCost += dish.price;
-                categoryDiv.innerHTML = `
-                    <h4>${categoriesMap[key]}</h4>
-                    <p>${dish.name} ${dish.price}₽</p>
-                `;
-            } else {
-                const emptyText = key === 'drink' ? 'Напиток не выбран' : 'Блюдо не выбрано';
-                categoryDiv.innerHTML = `
-                    <h4>${categoriesMap[key]}</h4>
-                    <p>${emptyText}</p>
-                `;
+    window.updateUI = () => {
+        document.querySelectorAll('.lunch-category').forEach(block => {
+            const category = block.dataset.category;
+            const grid = block.querySelector('.lunch-grid');
+            if (grid) {
+                const activeFilter = block.querySelector('.filter-btn.active');
+                const kind = activeFilter ? activeFilter.dataset.kind : null;
+                renderDishes(grid, category, kind);
             }
-            orderInfoBlock.appendChild(categoryDiv);
-        }
-
-        if (hasItems) {
-            const totalBlock = document.createElement('div');
-            totalBlock.classList.add('total-price-block');
-            totalBlock.innerHTML = `<h3>Стоимость заказа</h3><p class="total-value">${totalCost}₽</p>`;
-            orderInfoBlock.appendChild(totalBlock);
-        }
-    }
-
-    // --- 3. Логика кнопки "Сбросить" ---
-    const resetButton = document.querySelector('.form-buttons button[type="reset"]');
-    if (resetButton) {
-        resetButton.addEventListener('click', () => {
-            for (const key in orderState) {
-                orderState[key] = null;
-            }
-            updateOrderUI();
         });
-    }
+        updatePanel();
+    };
 
-    // --- 4. Проверка комбо при отправке формы ---
-    const orderForm = document.querySelector('.order-form');
-    const submitButton = orderForm.querySelector('button[type="submit"]');
-
-    // Возвращает текст уведомления или null, если состав заказа корректен
-    function checkCombo() {
-        const soup    = !!orderState.soup;
-        const main    = !!orderState.main;
-        const salad   = !!orderState.salad;
-        const drink   = !!orderState.drink;
-        const dessert = !!orderState.dessert;
-
-        // Ничего не выбрано
-        if (!soup && !main && !salad && !drink && !dessert) {
-            return 'Ничего не выбрано. Выберите блюда для заказа';
-        }
-
-        // Допустимые комбо: суп+главное+салат+напиток, суп+главное+напиток,
-        // суп+салат+напиток, главное+салат+напиток, главное+напиток
-        // (десерт можно добавить к любому)
-        const hasBase = main || (soup && salad);
-        if (hasBase && drink) return null;
-
-        // Всё есть, кроме напитка
-        if (hasBase && !drink) return 'Выберите напиток';
-
-        // Суп без главного/салата
-        if (soup && !main && !salad) return 'Выберите главное блюдо/салат/стартер';
-
-        // Салат без супа/главного
-        if (salad && !soup && !main) return 'Выберите суп или главное блюдо';
-
-        // Только напиток и/или десерт
-        return 'Выберите главное блюдо';
-    }
-
-    function showNotification(text) {
-        // Не допускаем дублей
-        document.querySelector('.notification')?.remove();
-
-        const notification = document.createElement('div');
-        notification.classList.add('notification');
-
-        const message = document.createElement('p');
-        message.textContent = text;
-
-        const okButton = document.createElement('button');
-        okButton.type = 'button';
-        okButton.textContent = 'Окей 👌';
-        okButton.addEventListener('click', () => notification.remove());
-
-        notification.append(message, okButton);
-        document.body.appendChild(notification);
-    }
-
-    // Проверяем по клику на «Отправить»
-    submitButton.addEventListener('click', (event) => {
-        const error = checkCombo();
-        if (error) {
-            event.preventDefault();          // форма не отправляется
-            showNotification(error);
-        }
-    });
-
-    // Подстраховка на случай отправки другим способом
-    orderForm.addEventListener('submit', (event) => {
-        const error = checkCombo();
-        if (error) {
-            event.preventDefault();
-            showNotification(error);
-        }
-    });
-
-    updateOrderUI();
+    updatePanel();
+    updateUI();
 }
 
-// 5. Запускаем загрузку данных при загрузке страницы
+function updatePanel() {
+    const panel = document.getElementById('order-panel');
+    const totalSpan = document.getElementById('panel-total');
+    const checkoutBtn = document.getElementById('checkout-btn');
+
+    let totalSum = 0;
+    let count = 0;
+    
+    let hasSoup = false;
+    let hasMain = false;
+    let hasSalad = false;
+    let hasDrink = false;
+
+    document.querySelectorAll('.lunch-card').forEach(card => {
+        const btn = card.querySelector('button');
+        if (btn && btn.classList.contains('btn-remove')) {
+            const priceText = card.querySelector('.price').textContent;
+            totalSum += parseInt(priceText, 10) || 0;
+            count++;
+
+            const categoryBlock = card.closest('.lunch-category');
+            if (categoryBlock) {
+                const category = categoryBlock.dataset.category;
+                if (category === 'soup') hasSoup = true;
+                if (category === 'main') hasMain = true;
+                if (category === 'salad') hasSalad = true;
+                if (category === 'drink') hasDrink = true;
+            }
+        }
+    });
+
+    if (count > 0) {
+        panel.style.display = 'block';
+        totalSpan.textContent = totalSum;
+
+        checkoutBtn.classList.remove('disabled');
+        
+        checkoutBtn.onclick = function(e) {
+            const isValidCombo = (hasMain && hasDrink) || 
+                                 (hasSoup && hasSalad && hasDrink) || 
+                                 (hasSoup && hasMain && hasDrink) || 
+                                 (hasSoup && hasMain && hasSalad && hasDrink);
+
+            if (!isValidCombo) {
+                e.preventDefault(); 
+                
+                let missingText = "Вы собрали неполное комбо.\n\n";
+                if (!hasDrink) {
+                    missingText += "• Добавьте напиток (он обязателен для любого комбо).\n";
+                } else if (!hasMain && !hasSalad) {
+                    missingText += "• Добавьте главное блюдо (тогда получится комбо 'Главное + Напиток').\n";
+                } else if (hasSalad && !hasSoup) {
+                    missingText += "• Добавьте суп (для комбо 'Суп + Салат + Напиток').\n";
+                }
+                
+                missingText += "\nДоступные комбо:\n1. Главное блюдо + Напиток\n2. Суп + Салат + Напиток\n3. Суп + Главное + Напиток\n4. Суп + Главное + Салат + Напиток";
+
+                alert(missingText);
+            } else {
+                window.location.href = 'order.html';
+            }
+        };
+    } else {
+        panel.style.display = 'none';
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     loadDishes();
 });

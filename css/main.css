@@ -14,7 +14,9 @@ html {
 body{
     margin: 0 15% 0 20%;
     font-family: "Roboto", sans-serif;
-    
+    min-height: 100vh; /* Чтобы футер не прилипал к шапке */
+    display: flex;
+    flex-direction: column;
 }    
 
 h1{
@@ -28,15 +30,17 @@ h2{
 
 nav{
     margin-left: -20px;
-    padding-right: 700px;
     padding-bottom: 30px;
     display: flex;
     align-items: center;
+    flex-wrap: wrap; 
+    gap: 10px;       
 }
 
 nav a{
-    margin: 20px;
+    margin: 10px 20px; 
     font-size: 23px;
+    white-space: nowrap; 
 }
 
 p {
@@ -87,6 +91,7 @@ footer{
     background-color: #000;
     margin: 0 -23.1% 0 -31%;
     height: 100px;
+    margin-top: auto; /* Прижимает футер к низу, если контента мало */
 }
 
 footer p, footer a{
@@ -94,8 +99,6 @@ footer p, footer a{
     padding: 30px 0 30px 180px
     
 }
-
-
 
 
 /*===========================================Lunch.html===================================================*/
@@ -156,6 +159,7 @@ footer p, footer a{
     border-radius: 10px;
     background-color: #f1eee9;
     cursor: pointer;
+    margin-top: auto; /* Прижимает кнопку к низу карточки */
 }
 
 .lunch-section button:hover  { background: #e5dfd6; }
@@ -174,27 +178,26 @@ footer p, footer a{
 
 /* Перебиваем общий стиль .lunch-section button */
 .lunch-section .filter-btn {
-    background: none;        /* Убираем серый фон по умолчанию */
+    background: none;        
     border: none;
-    color: #4CAF50;          /* Зеленый цвет текста */
+    color: #4CAF50;          
     font-size: 17px;
     cursor: pointer;
-    padding: 6px 16px;       /* Отступы для "таблетки" */
+    padding: 6px 16px;       
     font-family: "Roboto", sans-serif;
-    border-radius: 20px;     /* Закругление */
+    border-radius: 20px;     
     transition: background-color 0.2s ease, color 0.2s ease;
-    box-shadow: none;        /* Убираем возможные тени */
+    box-shadow: none;        
 }
 
 .lunch-section .filter-btn:hover {
-    color: #2E7D32;          /* Чуть темнее при наведении */
-    background: none;        /* При наведении фон тоже не появляется */
+    color: #2E7D32;          
+    background: none;        
 }
 
-/* Стиль для активной кнопки (появляется только после клика) */
 .lunch-section .filter-btn.active {
-    background-color: #d1e7d1; /* Светло-зеленый фон */
-    color: #2E7D32;            /* Темно-зеленый текст */
+    background-color: #d1e7d1; 
+    color: #2E7D32;            
     font-weight: 500;
 }
 
@@ -402,7 +405,7 @@ footer p, footer a{
 
 .combo-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);   /* 3 колонки в строке */
+    grid-template-columns: repeat(3, 1fr);   
     gap: 40px 20px;
     margin-bottom: 80px;
 }
@@ -416,13 +419,13 @@ footer p, footer a{
 
 .combo-item {
     display: flex;
-    flex-direction: column;                  /* сверху вниз: картинка, подпись */
+    flex-direction: column;                  
     align-items: center;
     text-align: center;
 }
 
 .combo-icon {
-    display: inline-block;                   /* нужно, чтобы работал transform */
+    display: inline-block;                   
     font-size: 52px;
     line-height: 1.2;
     cursor: default;
@@ -438,7 +441,6 @@ footer p, footer a{
     margin-top: 5px;
 }
 
-/* информация о десерте: шрифт меньше, чем у подписи */
 .combo-item p.combo-note {
     font-size: 12px;
     font-style: italic;
@@ -448,11 +450,11 @@ footer p, footer a{
 /*===========================================УВЕДОМЛЕНИЕ===================================================*/
 
 .notification {
-    position: fixed;                         /* не двигается при прокрутке */
+    position: fixed;                         
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);        /* центр по вертикали и горизонтали */
-    z-index: 1000;                           /* поверх остальных элементов */
+    transform: translate(-50%, -50%);        
+    z-index: 1000;                           
     width: min(90%, 400px);
     padding: 40px 30px;
     background: #fff;
@@ -482,7 +484,204 @@ footer p, footer a{
     color: #fff;
 }
 
+/* =========================================== */
+/* Стили для панели перехода (ЛР 8)            */
+/* =========================================== */
 
+.sticky-panel {
+    position: sticky;          
+    bottom: 20px;              
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    margin-top: 20px;
+    z-index: 100;              
+}
+
+.sticky-panel p {
+    font-size: 20px;
+    margin: 0;
+}
+
+.sticky-panel .checkout-link {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.sticky-panel .checkout-link.disabled {
+    background-color: #a0a0a0;
+    pointer-events: none; 
+    opacity: 0.7;
+}
+
+.sticky-panel .checkout-link:hover:not(.disabled) {
+    background-color: #45a049;
+}
+
+/* =========================================== */
+/* Сетка для карточек на странице оформления   */
+/* =========================================== */
+
+.order-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* По 2 карточки в ряд */
+    gap: 15px;
+}
+
+/* Переопределяем стили для карточек внутри заказа, чтобы они были компактнее */
+.order-cards-grid .lunch-card {
+    padding: 10px;
+    border-radius: 15px;
+    margin-bottom: 0 !important; /* Убираем отступ, так как работает gap в grid */
+    filter: drop-shadow(5px 5px 15px rgba(0, 0, 0, 0.1)); /* Тень поменьше */
+}
+
+.order-cards-grid .lunch-img {
+    border-radius: 10px;
+    height: 120px; /* Фиксируем высоту картинки, чтобы карточки были ровными */
+    object-fit: cover;
+}
+
+.order-cards-grid .name {
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 5px;
+    line-height: 1.2;
+}
+
+.order-cards-grid .price {
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+.order-cards-grid .weight {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.order-cards-grid .delete-dish-btn {
+    margin-top: 10px;
+    padding: 6px 10px !important;
+    font-size: 14px !important;
+    width: 100%;
+    background-color: #f1eee9;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.order-cards-grid .delete-dish-btn:hover {
+    background-color: #e5dfd6;
+}
+
+
+/* =========================================== */
+/* Стили для страницы оформления заказа (точно как на макете) */
+/* =========================================== */
+
+/* Сетка для карточек сверху (3 в ряд) */
+.order-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Переопределяем стили карточек внутри блока заказа, чтобы они были аккуратнее */
+.order-cards-grid .lunch-card {
+    padding: 12px;
+    border-radius: 15px;
+    margin-bottom: 0;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08)); /* Мягкая тень */
+    border: 1px solid #f0f0f0;
+}
+
+.order-cards-grid .lunch-card:hover {
+    border-color: #f0f0f0; /* Убираем красную рамку при наведении на странице заказа */
+    transform: none;
+}
+
+.order-cards-grid .lunch-img {
+    border-radius: 10px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+}
+
+.order-cards-grid .price {
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.order-cards-grid .name {
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 2px;
+    line-height: 1.3;
+    color: #333;
+}
+
+.order-cards-grid .weight {
+    font-size: 13px;
+    color: #888;
+    margin-top: 4px;
+}
+
+/* Кнопка удаления в карточке заказа */
+.order-cards-grid .delete-dish-btn {
+    margin-top: 12px;
+    padding: 8px 10px !important;
+    font-size: 14px !important;
+    width: 100%;
+    background-color: #f5f5f5;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #333;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.order-cards-grid .delete-dish-btn:hover {
+    background-color: #e0e0e0;
+}
+
+/* Текстовый список в левой колонке */
+.order-text-list strong {
+    font-weight: 700;
+    color: #000;
+}
+.order-text-list span {
+    color: #333;
+}
+
+/* Адаптив для страницы заказа */
+@media (max-width: 800px) {
+    .order-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .order-form {
+        grid-template-columns: 1fr; /* Форма в одну колонку */
+    }
+}
+
+@media (max-width: 600px) {
+    .order-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
 
 /*===========================================АДАПТИВ===========================================*/
 
@@ -530,8 +729,10 @@ footer p, footer a{
     .combo-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
     
+    .order-form {
+        grid-template-columns: 1fr;
+    }
 }
 
 
@@ -582,6 +783,10 @@ footer p, footer a{
     .lunch-grid {
         grid-template-columns: 1fr;
     }
+    
+    .order-cards-grid {
+        grid-template-columns: 1fr; /* На мобилках карточки в заказе в одну колонку */
+    }
 
     .combo-grid {
         grid-template-columns: 1fr;
@@ -599,14 +804,13 @@ footer p, footer a{
         font-size: 10px;
     }
     .order-section input[type="text"],
-.order-section input[type="email"],
-.order-section input[type="tel"],
-.order-section input[type="time"],
-.order-section select,
-.order-section textarea {
+    .order-section input[type="email"],
+    .order-section input[type="tel"],
+    .order-section input[type="time"],
+    .order-section select,
+    .order-section textarea {
     font-size: 10px;
-    
-}
+    }
     
 }
 

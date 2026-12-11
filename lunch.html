@@ -12,6 +12,8 @@
         <nav>
             <a href="index.html">О нас</a>
             <a href="lunch.html">Собрать ланч</a>
+            <!-- Ссылка на страницу оформления (ЛР 8) -->
+            <a href="order.html">Оформить заказ</a>
             <a href="#">Заказы</a>
             <a href="#contacts">Контакты</a>
         </nav>
@@ -25,7 +27,6 @@
                     <button type="button" class="filter-btn" data-kind="meat">мясной</button>
                     <button type="button" class="filter-btn" data-kind="veg">вегетарианский</button>
                 </div>
-                <!-- Сюда скрипт вставит карточки блюд -->
             </div>
 
             <div class="lunch-category" data-category="main">
@@ -35,7 +36,6 @@
                     <button type="button" class="filter-btn" data-kind="meat">мясное</button>
                     <button type="button" class="filter-btn" data-kind="veg">вегетарианское</button>
                 </div>
-                <!-- Сюда скрипт вставит карточки блюд -->
             </div>
 
             <div class="lunch-category" data-category="salad">
@@ -45,7 +45,6 @@
                     <button type="button" class="filter-btn" data-kind="meat">мясной</button>
                     <button type="button" class="filter-btn" data-kind="veg">вегетарианский</button>
                 </div>
-                <!-- Сюда скрипт вставит карточки блюд -->
             </div>
 
             <div class="lunch-category" data-category="drink">
@@ -54,7 +53,6 @@
                     <button type="button" class="filter-btn" data-kind="cold">холодный</button>
                     <button type="button" class="filter-btn" data-kind="hot">горячий</button>
                 </div>
-                <!-- Сюда скрипт вставит карточки блюд -->
             </div>
 
             <div class="lunch-category" data-category="dessert">
@@ -64,51 +62,37 @@
                     <button type="button" class="filter-btn" data-kind="medium">средняя порция</button>
                     <button type="button" class="filter-btn" data-kind="large">большая порция</button>
                 </div>
-                <!-- Сюда скрипт вставит карточки блюд -->
             </div>
         </section>
 
-
         <section class="combo-section">
             <h2>Доступные для заказа комбо</h2>
-
             <div class="combo-grid">
-                <!-- 1: суп, главное, салат, напиток -->
                 <div class="combo">
                 <div class="combo-item"><span class="combo-icon" role="img" aria-label="Суп">🍲</span><p>Суп</p></div>
                 <div class="combo-item"><span class="combo-icon" role="img" aria-label="Главное блюдо">🍛</span><p>Главное блюдо</p></div>
                 <div class="combo-item"><span class="combo-icon" role="img" aria-label="Салат">🥗</span><p>Салат</p></div>
                 <div class="combo-item"><span class="combo-icon" role="img" aria-label="Напиток">🥤</span><p>Напиток</p></div>
                 </div>
-
-                <!-- 2: суп, главное, напиток -->
                 <div class="combo">
                 <div class="combo-item"><span class="combo-icon" role="img" aria-label="Суп">🍲</span><p>Суп</p></div>
                 <div class="combo-item"><span class="combo-icon" role="img" aria-label="Главное блюдо">🍛</span><p>Главное блюдо</p></div>
                 <div class="combo-item"><span class="combo-icon" role="img" aria-label="Напиток">🥤</span><p>Напиток</p></div>
                 </div>
-
-                <!-- 3: суп, салат, напиток -->
                 <div class="combo">
                 <div class="combo-item"><span class="combo-icon" role="img" aria-label="Суп">🍲</span><p>Суп</p></div>
                 <div class="combo-item"><span class="combo-icon" role="img" aria-label="Салат">🥗</span><p>Салат</p></div>
                 <div class="combo-item"><span class="combo-icon" role="img" aria-label="Напиток">🥤</span><p>Напиток</p></div>
                 </div>
-
-                <!-- 4: главное, салат, напиток -->
                 <div class="combo">
                 <div class="combo-item"><span class="combo-icon" role="img" aria-label="Главное блюдо">🍛</span><p>Главное блюдо</p></div>
                 <div class="combo-item"><span class="combo-icon" role="img" aria-label="Салат">🥗</span><p>Салат</p></div>
                 <div class="combo-item"><span class="combo-icon" role="img" aria-label="Напиток">🥤</span><p>Напиток</p></div>
                 </div>
-
-                <!-- 5: главное, напиток -->
                 <div class="combo">
                 <div class="combo-item"><span class="combo-icon" role="img" aria-label="Главное блюдо">🍛</span><p>Главное блюдо</p></div>
                 <div class="combo-item"><span class="combo-icon" role="img" aria-label="Напиток">🥤</span><p>Напиток</p></div>
                 </div>
-
-                <!-- Десерт -->
                 <div class="combo">
                     <div class="combo-item">
                         <span class="combo-icon" role="img" aria-label="Десерт">🍰</span>
@@ -119,72 +103,18 @@
             </div>
         </section>
 
-        <section class="order-section">
-            <h2>Сделать заказ</h2>
-
-            <form action="https://httpbin.org/post" method="post" class="order-form">
-
-                <div class="order-col">
-                    <h3>Ваш заказ</h3>
-                    <!-- Здесь скрипт создаст блок для вывода выбранных блюд -->
-                    
-                    <label for="comment">Комментарии к заказу</label>
-                    <textarea id="comment" name="comment" rows="6" placeholder="Например: без лука, позвонить за 10 минут"></textarea>
-                </div>
-
-                <div class="order-col">
-                    <h3>Ваши данные</h3>
-
-                    <label for="name">Имя</label>
-                    <input type="text" id="name" name="name" required>
-
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
-
-                    <div class="checkbox-row">
-                        <input type="checkbox" id="subscribe" name="subscribe" checked>
-                        <label for="subscribe">Получать информацию о скидках и акциях</label>
-                    </div>
-
-                    <label for="phone">Номер телефона</label>
-                    <input type="tel" id="phone" name="phone" required>
-
-                    <label for="address">Адрес доставки</label>
-                    <input type="text" id="address" name="address" required>
-                    <p class="field-hint">Доставка осуществляется только по Москве</p>
-
-                    <fieldset class="radio-group">
-                        <legend>Время доставки:</legend>
-
-                        <div class="radio-row">
-                            <input type="radio" id="delivery-asap" name="delivery" value="asap" required>
-                            <label for="delivery-asap">Как можно скорее</label>
-                        </div>
-
-                        <div class="radio-row">
-                            <input type="radio" id="delivery-time" name="delivery" value="time">
-                            <label for="delivery-time">К указанному времени</label>
-                        </div>
-                    </fieldset>
-
-                    <label for="time">Укажите время доставки</label>
-                    <input type="time" id="time" name="time" min="07:00" max="23:00" step="300">
-                    <p class="field-hint">Доступное время доставки с 7:00 до 23:00</p>
-
-                    <div class="form-buttons">
-                        <button type="reset">Сбросить</button>
-                        <button type="submit">Отправить</button>
-                    </div>
-                </div>
-
-            </form>
+        <!-- Заменил старую форму на панель перехода (ЛР 8) -->
+        <section class="order-section" id="order-panel" style="display: none;">
+            <div class="sticky-panel">
+                <p>Стоимость выбранных блюд: <strong id="panel-total">0</strong>₽</p>
+                <a href="order.html" class="checkout-link" id="checkout-btn">Перейти к оформлению</a>
+            </div>
         </section>
     </main>
     <footer id="contacts">
         <p><a href="tel:+77777777777">Позвонить нам:</a> +7-777-777-77-77</p>
     </footer>
 
-    <!-- Подключаем скрипт в конце body. dishes.js больше не нужен -->
     <script src="js/main.js"></script>
 </body>
 </html>
