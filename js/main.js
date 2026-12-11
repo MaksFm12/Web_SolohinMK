@@ -1,4 +1,36 @@
-document.addEventListener('DOMContentLoaded', () => {
+// 1. Функция для загрузки данных с API
+async function loadDishes() {
+    // Ваш персональный ключ доступа
+    const API_KEY = 'f3d674cb-98fe-346c-b1a3-fff58f94c23b'; 
+    
+    // Адрес сервера по умолчанию из задания
+    const url = `https://web-basics-api-gagashaggy.msk1.amvera.tech/labs/api/dishes/my?api_key=${API_KEY}`;
+
+    try {
+        // 2. Выполняем запрос
+        const response = await fetch(url);
+        
+        if (!response.ok) {
+            throw new Error(`Ошибка HTTP: ${response.status}`);
+        }
+        
+        // Получаем JSON с данными о блюдах
+        const dishes = await response.json();
+
+        // 3. Передаем полученные данные в логику отрисовки
+        initApp(dishes);
+
+    } catch (error) {
+        console.error('Не удалось загрузить меню:', error);
+        const mainContainer = document.querySelector('.lunch-section');
+        if (mainContainer) {
+            mainContainer.innerHTML = '<p style="color: red; font-weight: bold; text-align: center;">Не удалось загрузить меню. Проверьте подключение к серверу или правильность API-ключа.</p>';
+        }
+    }
+}
+
+// 4. Основная логика (ваш старый код, обернутый в функцию)
+function initApp(dishes) {
     // --- 1. Логика отображения меню и фильтров ---
     const sortedDishes = [...dishes].sort((a, b) => a.name.localeCompare(b.name));
 
@@ -200,8 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.appendChild(notification);
     }
 
-    // Проверяем по клику на «Отправить» — раньше встроенной валидации полей,
-    // поэтому уведомление появляется даже при пустых полях (как на макете)
+    // Проверяем по клику на «Отправить»
     submitButton.addEventListener('click', (event) => {
         const error = checkCombo();
         if (error) {
@@ -220,4 +251,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     updateOrderUI();
+}
+
+// 5. Запускаем загрузку данных при загрузке страницы
+document.addEventListener('DOMContentLoaded', () => {
+    loadDishes();
 });
