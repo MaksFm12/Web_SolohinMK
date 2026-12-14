@@ -667,6 +667,269 @@ footer p, footer a{
     color: #333;
 }
 
+/* =========================================== */
+/* ЛР 9: История заказов                        */
+/* =========================================== */
+
+.orders-section h2 {
+    margin-bottom: 25px;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 60px;
+}
+
+.orders-table th,
+.orders-table td {
+    border: none;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    padding: 15px 10px;
+    vertical-align: middle;
+    font-size: 16px;
+}
+
+.orders-table th {
+    font-weight: 700;
+    font-size: 14px;
+    color: #000;
+    white-space: nowrap;
+}
+
+.order-composition {
+    max-width: 340px;
+    line-height: 1.35;
+}
+
+.order-actions {
+    white-space: nowrap;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #444;
+    padding: 4px 6px;
+    border-radius: 5px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.icon-btn:hover {
+    background: #f1eee9;
+    color: #000;
+}
+
+/* ---------- Модальные окна ---------- */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal {
+    background: #fff;
+    border-radius: 12px;
+    width: min(90vw, 520px);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.modal-wide {
+    width: min(90vw, 600px);
+}
+
+.modal-small {
+    width: min(90vw, 360px);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    color: #555;
+}
+
+.modal-close:hover {
+    color: #000;
+}
+
+.modal-body {
+    padding: 15px 25px;
+    overflow-y: auto;
+}
+
+.modal-body h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 18px 0 8px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 15px 25px 20px;
+    border-top: 1px solid #eee;
+}
+
+.btn {
+    padding: 8px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #f1eee9;
+    font-family: "Roboto", sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background: #e5dfd6;
+}
+
+.btn-primary {
+    background: #2f9e44;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #268a3a;
+}
+
+.btn-danger {
+    background: #c92a2a;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #a52121;
+}
+
+/* Просмотр */
+
+.view-row,
+.dish-row,
+.edit-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    padding: 6px 0;
+    font-size: 15px;
+}
+
+.view-row > span:first-child,
+.dish-row > span:first-child,
+.edit-row > label {
+    color: #333;
+    flex: 0 0 45%;
+}
+
+.view-row > span:last-child,
+.dish-row > span:last-child {
+    text-align: right;
+    flex: 1;
+    word-break: break-word;
+}
+
+.view-cost,
+.edit-cost {
+    margin-top: 15px;
+    font-size: 17px;
+}
+
+/* Редактирование */
+
+.edit-subtitle {
+    margin: 18px 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.edit-row label {
+    flex: 0 0 45%;
+    font-size: 15px;
+}
+
+.edit-row input,
+.edit-row select,
+.edit-row textarea {
+    flex: 1;
+    padding: 7px 10px;
+    font-size: 15px;
+    font-family: "Roboto", sans-serif;
+    border: 1px solid #999;
+    border-radius: 5px;
+    background: #fff;
+}
+
+#edit-comment {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 15px;
+    font-family: "Roboto", sans-serif;
+    border: 1px solid #999;
+    border-radius: 5px;
+    resize: vertical;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 600px) {
+    .orders-table th,
+    .orders-table td {
+        font-size: 13px;
+        padding: 8px 5px;
+    }
+
+    .view-row,
+    .dish-row,
+    .edit-row {
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .view-row > span:last-child,
+    .dish-row > span:last-child {
+        text-align: left;
+    }
+}
+
 /* Адаптив для страницы заказа */
 @media (max-width: 800px) {
     .order-cards-grid {
