@@ -4,6 +4,15 @@ const API_BASE_URL = 'https://web-basics-api-gagashaggy.msk1.amvera.tech/labs/ap
 const CATEGORIES = ['soup', 'main', 'salad', 'drink', 'dessert'];
 let allDishes = [];
 
+// Словарь для сопоставления keyword -> реальный числовой ID для сервера
+const DISH_IDS = {
+    'borsch': 1, 'borsch_meat': 2, 'lapsha': 3, 'gaspacho': 4, 'tomyam': 5, 'norwegian_soup': 6,
+    'caesar': 7, 'carbonara': 8, 'fish_cutlet': 9, 'pasta_shrimp': 10, 'pizza_margarita': 11, 'veggie_bowl': 12,
+    'korean': 13, 'caesar_salad': 14, 'tuna_salad': 15, 'caprese': 16, 'fries_caesar': 17, 'fries_ketchup': 18,
+    'fresh': 19, 'apple_juice': 20, 'carrot_juice': 21, 'cappuccino': 22, 'green_tea': 23, 'black_tea': 24,
+    'cheesecake': 25, 'choco_cheesecake': 26, 'baklava': 27, 'choco_cake': 28, 'donuts_3': 29, 'donuts_6': 30
+};
+
 // Инициализация заказа
 function initCleanOrder() {
     let order = null;
@@ -134,16 +143,7 @@ function renderOrderPage() {
                 <div class="order-col">
                     <h3 style="font-size: 18px; margin-bottom: 15px;">Ваши данные</h3>
                     
-                    <!-- ОТПРАВЛЯЕМ ФОРМУ НА HTTPBIN -->
-                    <form id="checkout-form" action="https://httpbin.org/post" method="POST">
-                        
-                        <!-- Скрытые поля для отправки выбранных блюд -->
-                        <input type="hidden" name="soup" value="${currentOrder.soup || ''}">
-                        <input type="hidden" name="main_course" value="${currentOrder.main || ''}">
-                        <input type="hidden" name="salad" value="${currentOrder.salad || ''}">
-                        <input type="hidden" name="drink" value="${currentOrder.drink || ''}">
-                        <input type="hidden" name="dessert" value="${currentOrder.dessert || ''}">
-
+                    <form id="checkout-form">
                         <label for="name" style="display: block; margin: 10px 0 5px; font-size: 16px;">Имя</label>
                         <input type="text" id="name" name="name" required style="width: 100%; padding: 8px 10px; border: 1px solid #999; border-radius: 3px;">
 
@@ -206,7 +206,64 @@ function attachEvents() {
         window.location.reload();
     });
 
-    // Обработчик submit УДАЛЕН, так как форма отправляется нативно
+    document.getElementById('checkout-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        
+        // Превращаем keyword в числовые ID для отправки на сервер
+        const soupId = currentOrder.soup ? DISH_IDS[currentOrder.soup] : null;
+        const mainId = currentOrder.main ? DISH_IDS[currentOrder.main] : null;
+        const saladId = currentOrder.salad ? DISH_IDS[currentOrder.salad] : null;
+        const drinkId = currentOrder.drink ? DISH_IDS[currentOrder.drink] : null;
+        const dessertId = currentOrder.dessert ? DISH_IDS[currentOrder.dessert] : null;
+
+        const orderData = {
+            full_name: formData.get('name'),
+            email: formData.get('email'),
+            subscribe: formData.get('subscribe') ? 1 : 0,
+            phone: formData.get('phone'),
+            delivery_address: formData.get('address'),
+            delivery_type: formData.get('delivery') === 'asap' ? 'now' : 'by_time',
+            comment: document.getElementById('comment').value,
+            soup_id: soupId,
+            main_course_id: mainId,
+            salad_id: saladId,
+            drink_id: drinkId,
+            dessert_id: dessertId,
+        };
+
+        if (orderData.delivery_type === 'by_time') {
+            orderData.delivery_time = formData.get('time');
+        }
+
+        // Удаляем пустые поля, чтобы сервер не ругался
+        Object.keys(orderData).forEach(key => {
+            if (orderData[key] === null || orderData[key] === '') {
+                delete orderData[key];
+            }
+        });
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/orders?api_key=${API_KEY}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(orderData)
+            });
+
+            if (!response.ok) {
+                const errorText = await response.text();
+                console.error('Ошибка от сервера:', errorText);
+                throw new Error('Ошибка при отправке');
+            }
+            
+            alert('Заказ успешно оформлен!');
+            localStorage.removeItem('order');
+            window.location.href = 'index.html';
+        } catch (error) {
+            alert('Не удалось оформить заказ. Попробуйте позже.');
+            console.error(error);
+        }
+    });
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -214,7 +271,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const response = await fetch(`${API_BASE_URL}/dishes/my?api_key=${API_KEY}`);
         const data = await response.json();
         
-        // Используем keyword как ID
+        // Используем keyword как ID для отображения карточек
         allDishes = data.map(d => {
             return { ...d, id: d.keyword };
         });
