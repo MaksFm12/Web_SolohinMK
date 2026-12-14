@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swift Bite — Доставка бизнес-ланчей в Москве</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Небольшие кастомные стили (допускается по заданию) -->
+    <style>
+        :root {
+            --sb-green: #2f9e44;
+            --sb-dark: #1e2a1f;
+        }
+
+        body {
+            font-family: "Roboto", system-ui, -apple-system, sans-serif;
+        }
+
+        /* Hero-фон */
+        .hero {
+            background: linear-gradient(135deg, #f1f8f2 0%, #d8f0dc 100%);
+        }
+
+        .hero-img {
+            border-radius: 1.5rem;
+            box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.15);
+            object-fit: cover;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+        }
+
+        /* Карточки преимуществ */
+        .feature-card {
+            border: none;
+            border-radius: 1.25rem;
+            transition: transform .25s ease, box-shadow .25s ease;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--sb-green);
+        }
+
+        /* CTA-блок */
+        .cta {
+            background: var(--sb-dark);
+            color: #fff;
+            border-radius: 1.5rem;
+        }
+
+        /* Футер */
+        footer {
+            background: var(--sb-dark);
+            color: #fff;
+        }
+
+        /* Плавный скролл */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ НАВИГАЦИЯ ============ -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-basket2-fill text-success"></i> Swift Bite
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">О нас</a></li>
+                    <li class="nav-item"><a class="nav-link" href="lunch.html">Собрать ланч</a></li>
+                    <li class="nav-item"><a class="nav-link" href="order.html">Оформить заказ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="orders.html">Заказы</a></li>
+                    <li class="nav-item">
+                        <a class="btn btn-success px-3" href="lunch.html">Заказать ланч</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section class="hero py-5 py-lg-6">
+        <div class="container py-lg-5">
+            <div class="row align-items-center g-5">
+
+                <!-- Текст -->
+                <div class="col-lg-6">
+                    <span class="badge bg-success-subtle text-success-emphasis rounded-pill mb-3 px-3 py-2">
+                        Доставка по Москве
+                    </span>
+                    <h1 class="display-4 fw-bold mb-3">
+                        Swift Bite — горячие <span class="text-success">бизнес-ланчи</span> к вашей встрече
+                    </h1>
+                    <p class="lead text-secondary mb-4">
+                        Готовим комплексные ланчи из свежих продуктов и привозим в офис за 25–35 минут.
+                        Термосумки, онлайн-трекинг курьера и удобный конструктор меню.
+                    </p>
+
+                    <div class="d-flex flex-column flex-sm-row gap-3">
+                        <a href="lunch.html" class="btn btn-success btn-lg px-4">
+                            <i class="bi bi-basket me-2"></i>Собрать ланч
+                        </a>
+                        <a href="#contact" class="btn btn-outline-dark btn-lg px-4">
+                            Связаться с нами
+                        </a>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-4 mt-4 text-secondary small">
+                        <div><i class="bi bi-clock-history text-success me-1"></i>25–35 минут</div>
+                        <div><i class="bi bi-geo-alt text-success me-1"></i>Вся Москва</div>
+                        <div><i class="bi bi-credit-card text-success me-1"></i>Онлайн-оплата</div>
+                    </div>
+                </div>
+
+                <!-- Картинка -->
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80"
+                         alt="Бизнес-ланч Swift Bite"
+                         class="hero-img">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ПРЕИМУЩЕСТВА ============ -->
+    <section class="py-5 py-lg-6" id="features">
+        <div class="container py-lg-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Почему выбирают Swift Bite</h2>
+                <p class="text-secondary mb-0">Четыре причины, по которым нам доверяют офисы</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card feature-card shadow-sm p-4 text-center">
+                        <div class="feature-icon mb-3"><i class="bi bi-lightning-charge-fill"></i></div>
+                        <h5 class="fw-bold">Быстрая доставка</h5>
+                        <p class="text-secondary mb-0">
+                            Среднее время — 25–35 минут. Курьер приезжает точно к назначенному времени.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card feature-card shadow-sm p-4 text-center">
+                        <div class="feature-icon mb-3"><i class="bi bi-thermometer-sun"></i></div>
+                        <h5 class="fw-bold">Термосумки</h5>
+                        <p class="text-secondary mb-0">
+                            Блюда остаются горячими, а салаты — свежими на всём пути.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card feature-card shadow-sm p-4 text-center">
+                        <div class="feature-icon mb-3"><i class="bi bi-geo-alt-fill"></i></div>
+                        <h5 class="fw-bold">Онлайн-трекинг</h5>
+                        <p class="text-secondary mb-0">
+                            Следите за курьером в реальном времени прямо на сайте.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card feature-card shadow-sm p-4 text-center">
+                        <div class="feature-icon mb-3"><i class="bi bi-sliders"></i></div>
+                        <h5 class="fw-bold">Конструктор меню</h5>
+                        <p class="text-secondary mb-0">
+                            Собирайте ланч из супов, салатов, горячего, напитков и десертов.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CTA (CALL TO ACTION) ============ -->
+    <section class="py-5">
+        <div class="container">
+            <div class="cta p-4 p-lg-5">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-8">
+                        <h2 class="fw-bold mb-2">Готовы собрать свой ланч?</h2>
+                        <p class="mb-0 text-white-50">
+                            Выберите блюда, оформите заказ — и мы привезём еду к вашей встрече.
+                        </p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a href="lunch.html" class="btn btn-success btn-lg px-4">
+                            <i class="bi bi-basket me-2"></i>Собрать ланч
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ФОРМА ОБРАТНОЙ СВЯЗИ + КОНТАКТЫ ============ -->
+    <section class="py-5 py-lg-6" id="contact">
+        <div class="container py-lg-5">
+            <div class="row g-5">
+
+                <!-- Контакты -->
+                <div class="col-lg-5">
+                    <h2 class="fw-bold mb-4">Контакты</h2>
+                    <p class="text-secondary mb-4">
+                        Есть вопрос по заказу или корпоративному сотрудничеству? Напишите нам —
+                        ответим в течение 15 минут.
+                    </p>
+
+                    <ul class="list-unstyled d-grid gap-3">
+                        <li class="d-flex align-items-start gap-3">
+                            <i class="bi bi-telephone-fill text-success fs-5"></i>
+                            <div>
+                                <div class="fw-semibold">Телефон</div>
+                                <a href="tel:+77777777777" class="text-decoration-none text-secondary">
+                                    +7-777-777-77-77
+                                </a>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-start gap-3">
+                            <i class="bi bi-envelope-fill text-success fs-5"></i>
+                            <div>
+                                <div class="fw-semibold">Email</div>
+                                <a href="mailto:hello@swiftbite.ru" class="text-decoration-none text-secondary">
+                                    hello@swiftbite.ru
+                                </a>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-start gap-3">
+                            <i class="bi bi-geo-alt-fill text-success fs-5"></i>
+                            <div>
+                                <div class="fw-semibold">Адрес</div>
+                                <span class="text-secondary">Москва, ул. Тверская, 1</span>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-start gap-3">
+                            <i class="bi bi-clock-fill text-success fs-5"></i>
+                            <div>
+                                <div class="fw-semibold">Режим работы</div>
+                                <span class="text-secondary">Ежедневно с 07:00 до 23:00</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Форма -->
+                <div class="col-lg-7">
+                    <div class="card border-0 shadow-sm p-4 p-lg-5 rounded-4">
+                        <h3 class="fw-bold mb-4">Обратная связь</h3>
+
+                        <form id="contactForm" novalidate>
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">Имя</label>
+                                    <input type="text" class="form-control" id="name" name="name"
+                                           placeholder="Как к вам обращаться" required>
+                                    <div class="invalid-feedback">Пожалуйста, укажите имя.</div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Телефон</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone"
+                                           placeholder="+7 (999) 123-45-67" required>
+                                    <div class="invalid-feedback">Пожалуйста, укажите телефон.</div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" name="email"
+                                           placeholder="you@example.com" required>
+                                    <div class="invalid-feedback">Пожалуйста, укажите корректный email.</div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="topic" class="form-label">Тема</label>
+                                    <select class="form-select" id="topic" name="topic">
+                                        <option value="order">Вопрос по заказу</option>
+                                        <option value="corporate">Корпоративное сотрудничество</option>
+                                        <option value="other">Другое</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="message" class="form-label">Сообщение</label>
+                                    <textarea class="form-control" id="message" name="message" rows="4"
+                                              placeholder="Расскажите, чем можем помочь" required></textarea>
+                                    <div class="invalid-feedback">Пожалуйста, напишите сообщение.</div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="agree" required>
+                                        <label class="form-check-label" for="agree">
+                                            Соглашаюсь на обработку персональных данных
+                                        </label>
+                                        <div class="invalid-feedback">Нужно согласие на обработку данных.</div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-success btn-lg px-4">
+                                        <i class="bi bi-send me-2"></i>Отправить
+                                    </button>
+                                </div>
+
+                            </div>
+                        </form>
+
+                        <!-- Сообщение об успешной отправке -->
+                        <div class="alert alert-success mt-4 d-none" id="successAlert" role="alert">
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            Спасибо! Ваше сообщение отправлено. Мы свяжемся с вами в ближайшее время.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ФУТЕР ============ -->
+    <footer class="py-4">
+        <div class="container">
+            <div class="row align-items-center g-3">
+                <div class="col-md-6">
+                    <span class="fw-bold"><i class="bi bi-basket2-fill text-success"></i> Swift Bite</span>
+                    <span class="text-white-50 ms-2">© 2026</span>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="tel:+77777777777" class="text-white text-decoration-none me-3">
+                        +7-777-777-77-77
+                    </a>
+                    <a href="index.html" class="text-white text-decoration-none">О нас</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle (нужен для работы навбара-бургера) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Валидация формы -->
+    <script>
+        (function () {
+            const form = document.getElementById('contactForm');
+            const alertBox = document.getElementById('successAlert');
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                if (!form.checkValidity()) {
+                    form.classList.add('was-validated');
+                    return;
+                }
+
+                // Здесь можно отправить данные на сервер (fetch)
+                // Для ЛР достаточно показать сообщение об успехе
+                form.classList.remove('was-validated');
+                form.reset();
+                alertBox.classList.remove('d-none');
+
+                // Скрыть сообщение через 5 секунд
+                setTimeout(() => alertBox.classList.add('d-none'), 5000);
+            });
+        })();
+    </script>
+
+</body>
+</html>
